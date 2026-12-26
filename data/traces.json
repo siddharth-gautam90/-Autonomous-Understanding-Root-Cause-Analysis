@@ -1,0 +1,70 @@
+[
+  {
+    "trace_id": "demo-trace-1001",
+    "timestamp": "2026-12-23T12:05:00",
+    "service": "payment-api",
+    "operation": "POST /payments/charge",
+    "total_duration_ms": 1313.0,
+    "status": "ERROR",
+    "spans": [
+      {"span_id": "sp-1001-1", "service": "api-gateway", "operation": "route /payments/charge", "duration_ms": 1313.0, "status": "ERROR"},
+      {"span_id": "sp-1001-2", "service": "payment-api", "operation": "charge_handler", "duration_ms": 1295.0, "status": "ERROR"},
+      {"span_id": "sp-1001-3", "service": "postgres-db", "operation": "acquire_connection", "duration_ms": 1140.0, "status": "ERROR", "error": "Connection timeout after 1140ms"},
+      {"span_id": "sp-1001-4", "service": "fraud-service", "operation": "score_transaction", "duration_ms": 42.0, "status": "OK"}
+    ]
+  },
+  {
+    "trace_id": "demo-trace-1002",
+    "timestamp": "2026-12-23T12:10:00",
+    "service": "payment-api",
+    "operation": "POST /payments/charge",
+    "total_duration_ms": 1556.8,
+    "status": "ERROR",
+    "spans": [
+      {"span_id": "sp-1002-1", "service": "api-gateway", "operation": "route /payments/charge", "duration_ms": 1556.8, "status": "ERROR"},
+      {"span_id": "sp-1002-2", "service": "payment-api", "operation": "charge_handler", "duration_ms": 1540.0, "status": "ERROR"},
+      {"span_id": "sp-1002-3", "service": "postgres-db", "operation": "acquire_connection", "duration_ms": 1412.0, "status": "ERROR", "error": "Pool exhausted (max=50, waiting=29)"},
+      {"span_id": "sp-1002-4", "service": "fraud-service", "operation": "score_transaction", "duration_ms": 38.0, "status": "OK"}
+    ]
+  },
+  {
+    "trace_id": "demo-trace-1003",
+    "timestamp": "2026-12-23T12:15:00",
+    "service": "payment-api",
+    "operation": "POST /payments/authorize",
+    "total_duration_ms": 1647.1,
+    "status": "ERROR",
+    "spans": [
+      {"span_id": "sp-1003-1", "service": "api-gateway", "operation": "route /payments/authorize", "duration_ms": 1647.1, "status": "ERROR"},
+      {"span_id": "sp-1003-2", "service": "payment-api", "operation": "authorize_handler", "duration_ms": 1625.0, "status": "ERROR"},
+      {"span_id": "sp-1003-3", "service": "postgres-db", "operation": "SELECT ledger_balance", "duration_ms": 1490.0, "status": "ERROR", "error": "Retry after connection timeout"},
+      {"span_id": "sp-1003-4", "service": "redis-cache", "operation": "GET merchant_config", "duration_ms": 6.0, "status": "OK"}
+    ]
+  },
+  {
+    "trace_id": "demo-trace-1004",
+    "timestamp": "2026-12-23T12:20:00",
+    "service": "payment-api",
+    "operation": "POST /payments/charge",
+    "total_duration_ms": 1905.8,
+    "status": "ERROR",
+    "spans": [
+      {"span_id": "sp-1004-1", "service": "api-gateway", "operation": "route /payments/charge", "duration_ms": 1905.8, "status": "ERROR"},
+      {"span_id": "sp-1004-2", "service": "payment-api", "operation": "charge_handler", "duration_ms": 1882.0, "status": "ERROR"},
+      {"span_id": "sp-1004-3", "service": "postgres-db", "operation": "acquire_connection", "duration_ms": 1765.0, "status": "ERROR", "error": "Database connection timeout"},
+      {"span_id": "sp-1004-4", "service": "notification-service", "operation": "enqueue_receipt", "duration_ms": 18.0, "status": "OK"}
+    ]
+  },
+  {
+    "trace_id": "demo-trace-1005",
+    "timestamp": "2026-12-23T12:25:00",
+    "service": "payment-api",
+    "operation": "GET /health",
+    "total_duration_ms": 11.4,
+    "status": "OK",
+    "spans": [
+      {"span_id": "sp-1005-1", "service": "api-gateway", "operation": "route /health", "duration_ms": 11.4, "status": "OK"},
+      {"span_id": "sp-1005-2", "service": "payment-api", "operation": "health_check", "duration_ms": 8.0, "status": "OK"}
+    ]
+  }
+]

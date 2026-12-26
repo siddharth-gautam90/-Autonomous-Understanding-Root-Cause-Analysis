@@ -1,0 +1,9 @@
+[
+  {
+    "timestamp": "2026-12-23T11:55:00",
+    "service": "payment-api",
+    "version": "v1.4.2",
+    "event": "Deployment completed",
+    "note": "Temporal context only; not proof of causation."
+  }
+]

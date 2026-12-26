@@ -1,0 +1,37 @@
+[
+  {
+    "timestamp": "2026-12-23T12:05:00",
+    "service": "payment-api",
+    "level": "ERROR",
+    "message": "Database connection timeout while processing payment request",
+    "trace_id": "demo-trace-1001"
+  },
+  {
+    "timestamp": "2026-12-23T12:10:00",
+    "service": "payment-api",
+    "level": "ERROR",
+    "message": "Connection pool exhausted; unable to acquire database connection",
+    "trace_id": "demo-trace-1002"
+  },
+  {
+    "timestamp": "2026-12-23T12:15:00",
+    "service": "payment-api",
+    "level": "WARN",
+    "message": "Retrying database operation after connection timeout",
+    "trace_id": "demo-trace-1003"
+  },
+  {
+    "timestamp": "2026-12-23T12:20:00",
+    "service": "payment-api",
+    "level": "ERROR",
+    "message": "Database connection timeout while processing payment request",
+    "trace_id": "demo-trace-1004"
+  },
+  {
+    "timestamp": "2026-12-23T12:25:00",
+    "service": "payment-api",
+    "level": "INFO",
+    "message": "Health check completed",
+    "trace_id": "demo-trace-1005"
+  }
+]
