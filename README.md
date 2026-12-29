@@ -393,5 +393,3 @@ GitHub: [@siddharth-gautam90](https://github.com/siddharth-gautam90)
 ---
 
 _AURA — Autonomous Understanding & Root-Cause Analysis_
-
-**Evidence-driven investigation. Explainable conclusions. Read-only by design.**
